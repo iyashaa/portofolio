@@ -3,7 +3,7 @@
     "name": "Ghiyyas Abiyasha Winardi",
     "initials": "GAW",
     "role": "Informatics Student",
-    "photo": "assets/ghiyyas-profile.png",
+    "photo": "assets/portrait-800.webp",
     "photoAlt": "Portrait of Ghiyyas Abiyasha Winardi",
     "resumeUrl": "assets/ghiyyas-resume.pdf",
     "location": "",
@@ -12,7 +12,7 @@
   },
   "hero": {
     "lead": "Final-year informatics student exploring statistical analysis, machine learning, and visualization.",
-    "specialties": "",
+    "specialties": [],
     "status": "Final-year student",
     "focus": "Analytics & Engineering"
   },
@@ -30,7 +30,7 @@
                       "The platform provides a fraud risk assessment to help users better understand whether a job opportunity is safe, suspicious, or potentially fraudulent, making overseas job verification more accessible and easier to understand."],
       "chartLabel": "PREDICTIVE MODELING",
       "visual": "trend",
-      "gallery": [{"src": "assets/emigria-banner.png"}],
+      "gallery": [{"src": "assets/emigria-banner.webp", "width": 1440, "height": 554}],
       "tags": ["React", "Tailwind CSS", "Express.js", "FastAPI", "Python", "Scikit-learn", "Google Gemini", "Streamlit", "Neon Database"],
       "sourceUrl": "https://github.com/EMIGRIA",
       "demoUrl": "https://www.emigria.my.id/"
@@ -45,8 +45,8 @@
       "description": "A modern campus lost-and-found platform powered by Zero-Knowledge Proofs (ZKP), Gale-Shapley Stable Matching, and Groq Semantic AI, wrapped in a retro pixel-art pinboard interface.",
       "chartLabel": "MODEL EVALUATION",
       "visual": "matrix",
-      "gallery": [{"src": "assets/lostnfound.png"}],
-      "tags": ["SvelteKitL", "SnarkJS", "Tailwind", "Node.js", "Express.js", "Groq AI", "Circom (ZKP)", "PostgreSQL", "Socket.io", "ZOD"],
+      "gallery": [{"src": "assets/lostnfound.webp", "width": 1508, "height": 870}],
+      "tags": ["SvelteKit", "SnarkJS", "Tailwind", "Node.js", "Express.js", "Groq AI", "Circom (ZKP)", "PostgreSQL", "Socket.io", "ZOD"],
       "sourceUrl": "https://github.com/aanharits/lost-n-found",
       "demoUrl": "https://lost-n-found-pi-liart.vercel.app/lobby"
     }
