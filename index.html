@@ -10,8 +10,8 @@
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk.woff2" crossorigin />
     <link rel="preload" as="font" type="font/woff2" href="assets/fonts/dm-sans.woff2" crossorigin />
     <link rel="preload" as="fetch" href="portfolio.json" crossorigin />
-    <link rel="stylesheet" href="styles.css" />
-    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="styles.css?v=theme-fix" />
+    <script src="script.js?v=theme-fix" defer></script>
   </head>
   <body>
     <div class="page-shell">
@@ -35,6 +35,35 @@
           </button>
         </div>
       </header>
+      <script>
+        // Keep the theme usable even when the portfolio data cannot load.
+        (() => {
+          const toggle = document.getElementById("theme-toggle");
+          const root = document.documentElement;
+          const themeColor = document.querySelector('meta[name="theme-color"]');
+          let theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          try {
+            const saved = localStorage.getItem("portfolio-theme");
+            if (saved === "light" || saved === "dark") theme = saved;
+          } catch { /* Storage may be disabled. */ }
+
+          function applyTheme() {
+            const dark = theme === "dark";
+            root.dataset.theme = theme;
+            themeColor.content = dark ? "#141a19" : "#f5f7f6";
+            toggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
+            toggle.setAttribute("aria-label", toggle.title);
+            toggle.setAttribute("aria-pressed", String(dark));
+          }
+
+          applyTheme();
+          toggle.addEventListener("click", () => {
+            theme = theme === "dark" ? "light" : "dark";
+            applyTheme();
+            try { localStorage.setItem("portfolio-theme", theme); } catch { /* Session only. */ }
+          });
+        })();
+      </script>
 
       <main>
         <section class="hero section-wrap" id="home">
@@ -51,7 +80,7 @@
               <a class="button button-primary" href="#projects">View selected projects <span aria-hidden="true">→</span></a>
               <a class="button button-outline" id="hero-resume" href="assets/ghiyyas-resume.pdf" download="Ghiyyas-Abiyasha-Winardi-Resume.pdf">Download resume <span aria-hidden="true">↓</span></a>
             </div>
-            <a class="resume-backup" href="https://drive.google.com/file/d/1Q_APEpfoMWp4x3Tgrkx-KuDjAMpPkSvF/view?usp=sharing" target="_blank" rel="noopener noreferrer">View resume on Google Drive ↗</a>
+            <a class="resume-backup" href="https://drive.google.com/file/d/1Q_APEpfoMWp4x3Tgrkx-KuDjAMpPkSvF/view?usp=sharing" target="_blank" rel="noopener noreferrer">View resume</a>
           </div>
 
           <div class="hero-visual">
@@ -67,10 +96,12 @@
         <section class="about-section" id="about">
           <div class="section-wrap about-inner">
             <div class="about-intro">
-              <h2 id="about-heading">Curiosity first. Evidence always.</h2>
+              <h2 id="about-heading">A little about me.</h2>
             </div>
             <div class="about-content">
-              <div class="about-copy" id="about-copy"></div>
+              <div class="about-copy" id="about-copy">
+                <p>I'm an Informatics student at Gunadarma University with an interest in data, technology, and how things work behind the scenes.</p>
+              </div>
               <button class="about-toggle" id="about-toggle" type="button" aria-expanded="false" hidden>
                 <span>Show more</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
@@ -126,7 +157,7 @@
             </div>
             <div class="contact-side">
               <p id="contact-copy">Always happy to connect, exchange ideas, and explore new opportunities.</p>
-              <a class="contact-email" id="contact-email" href="mailto:your.email@example.com">your.email@example.com <span aria-hidden="true">↗</span></a>
+              <a class="contact-email" id="contact-email" href="mailto:yashnime29@gmail.com">yashnime29@gmail.com <span aria-hidden="true">↗</span></a>
               <div class="social-links" id="social-links" aria-label="Social links"></div>
             </div>
           </div>
