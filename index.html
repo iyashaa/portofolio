@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f5f7f6" />
-    <meta name="description" content="Ghiyyas Abiyasha Winardi, final-year Data Science student exploring analytics, machine learning, and data visualization." />
+    <meta name="description" content="Ghiyyas Abiyasha Winardi, final-year Informatics student exploring statistical analysis, machine learning, and data visualization." />
     <title>Ghiyyas | Portofolio</title>
-    <link rel="icon" type="image/png" href="assets/icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/space-grotesk.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/dm-sans.woff2" crossorigin />
+    <link rel="preload" as="fetch" href="portfolio.json" crossorigin />
     <link rel="stylesheet" href="styles.css" />
     <script src="script.js" defer></script>
   </head>
@@ -40,22 +40,26 @@
         <section class="hero section-wrap" id="home">
           <div class="hero-copy">
             <h1 id="profile-name">Ghiyyas Abiyasha Winardi</h1>
-            <p class="hero-lead" id="hero-lead">Final-year Data Science student exploring statistical analysis, machine learning, and clear data storytelling.</p>
+            <p class="hero-lead" id="hero-lead">Final-year informatics student exploring statistical analysis, machine learning, and visualization.</p>
             <div class="hero-facts">
-              <div class="hero-fact"><span>ROLE</span><strong id="profile-detail-role">Data Scientist</strong></div>
+              <div class="hero-fact"><span>ROLE</span><strong id="profile-detail-role">Informatics Student</strong></div>
               <div class="hero-fact"><span>STATUS</span><strong id="profile-status">Final-year student</strong></div>
-              <div class="hero-fact"><span>FOCUS</span><strong id="profile-focus">Analytics &amp; ML</strong></div>
+              <div class="hero-fact"><span>FOCUS</span><strong id="profile-focus">Analytics &amp; Engineering</strong></div>
             </div>
             <div class="hero-tags" id="hero-specialties"></div>
             <div class="hero-actions">
               <a class="button button-primary" href="#projects">View selected projects <span aria-hidden="true">→</span></a>
               <a class="button button-outline" id="hero-resume" href="assets/ghiyyas-resume.pdf" download="Ghiyyas-Abiyasha-Winardi-Resume.pdf">Download resume <span aria-hidden="true">↓</span></a>
             </div>
+            <a class="resume-backup" href="https://drive.google.com/file/d/1Q_APEpfoMWp4x3Tgrkx-KuDjAMpPkSvF/view?usp=sharing" target="_blank" rel="noopener noreferrer">View resume on Google Drive ↗</a>
           </div>
 
           <div class="hero-visual">
             <figure class="portrait-frame" id="profile-photo-frame">
-              <img id="profile-photo" src="" alt="" />
+              <img id="profile-photo" src="assets/portrait-800.webp"
+                srcset="assets/portrait-480.webp 480w, assets/portrait-800.webp 800w"
+                sizes="(max-width: 700px) min(76vw, 300px), min(36vw, 384px)"
+                width="800" height="1000" fetchpriority="high" alt="Portrait of Ghiyyas Abiyasha Winardi" />
             </figure>
           </div>
         </section>
@@ -109,10 +113,10 @@
         <section class="stack-section" id="stack">
           <div class="stack-heading section-wrap">
             <div>
-              <h2>Tools I <span>Work with.</span></h2>
+              <h2>Tools I <span>work with.</span></h2>
             </div>
           </div>
-          <div class="stack-marquee section-wrap" id="stack-groups" role="region" aria-label="Data science technologies"></div>
+          <div class="section-wrap" id="stack-groups" role="region" aria-label="Data science technologies"></div>
         </section>
 
         <section class="contact-section" id="contact">
