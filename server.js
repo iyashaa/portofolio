@@ -13,6 +13,8 @@ const contentTypes = {
   ".jpeg": "image/jpeg",
   ".png": "image/png",
   ".svg": "image/svg+xml",
+  ".woff2": "font/woff2",
+  ".pdf": "application/pdf",
   ".webp": "image/webp"
 };
 
